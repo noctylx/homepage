@@ -150,7 +150,11 @@
     };
 
     tick = now => {
-      if (this.stopped) return;
+      // A frame can observe a new motion preference before the change event.
+      if (this.stopped) {
+        this.sync();
+        return;
+      }
       const delta = now - this.last;
       if (delta >= 32) {
         this.last = now;

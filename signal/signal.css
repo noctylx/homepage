@@ -68,7 +68,8 @@
   .signal-wordmark:has(.signal-x)::after {
     animation: signal-terminal var(--signal-blink) linear infinite;
   }
-  .signal:has(signal-wire[paused]) :is(.signal-x, .signal-wordmark::after) {
+  .signal:has(signal-wire[paused]) .signal-x,
+  .signal:has(signal-wire[paused]) .signal-wordmark::after {
     animation-play-state: paused;
   }
 }

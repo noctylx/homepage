@@ -63,11 +63,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   border-right: 0;
 }
 
-/* The terminal is a pseudo-element, so it needs its own pause selector. */
-.signal:has(signal-wire[paused]) .signal-wordmark::after {
-  animation-play-state: paused;
-}
-
 .profile {
   position: relative;
   display: grid;
