@@ -1,0 +1,76 @@
+/* Signal · shared values. The prefix lets a host site opt in one element at a time. */
+:root {
+  --signal-paper: #f8f8f4;
+  --signal-ink: #171813;
+  --signal-body: #34342f;
+  --signal-muted: #585a50;
+  --signal-line: #363732;
+  --signal-rule: #cccdc7;
+  --signal-tint: #eeefe8;
+  --signal-spot: #d4f428;
+  --signal-selection: #ddf964;
+  --signal-quote: #bed919;
+
+  --signal-serif: "Signal STIX", "STIX Two Text", "Noctyl Song", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "Noto Serif CJK SC", serif;
+  --signal-sans: "Signal Geist", "Geist", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --signal-mono: "Signal Plex", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --signal-display: 4.9375rem;
+  --signal-title: clamp(1.75rem, 3.3vw, 2.6875rem);
+  --signal-section: 1.4375rem;
+  --signal-entry: 1.375rem;
+  --signal-copy: 1.15625rem;
+  --signal-ui: 0.9375rem;
+  --signal-meta: 0.8125rem;
+  --signal-leading: 2;
+
+  --signal-page: 64.375rem;
+  --signal-reading: 43.125rem;
+  --signal-gutter: clamp(1.25rem, 6vw, 6.875rem);
+  --signal-target: 2.75rem;
+  --signal-row: 4.625rem;
+  --signal-space-1: 0.25rem;
+  --signal-space-2: 0.5rem;
+  --signal-space-3: 1rem;
+  --signal-space-4: 1.5rem;
+  --signal-space-5: 2rem;
+  --signal-space-6: 3rem;
+
+  --signal-press: 200ms;
+  --signal-sweep: 270ms;
+  --signal-ease: cubic-bezier(.2, .7, .25, 1);
+  --signal-orbit: 16s;
+  --signal-wave: 12s;
+  --signal-blink: 9s;
+}
+
+@media (max-width: 50rem) {
+  :root {
+    --signal-display: 4rem;
+    --signal-entry: 1.1875rem;
+  }
+}
+
+@media (max-width: 42.5rem) {
+  :root {
+    --signal-display: clamp(2.375rem, 11.25vw, 3.625rem);
+    --signal-section: 1.3125rem;
+    --signal-entry: 1.125rem;
+    --signal-copy: 1.03125rem;
+    --signal-ui: 0.875rem;
+    --signal-meta: 0.75rem;
+    --signal-gutter: clamp(1.0625rem, 5.3vw, 2rem);
+    --signal-row: 4rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  :root { --signal-display: 2.3125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --signal-press: 0s;
+    --signal-sweep: 0s;
+  }
+}

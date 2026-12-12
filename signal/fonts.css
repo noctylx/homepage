@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Signal STIX";
+  src: url("fonts/stix.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Subset for the specimen. A publishing site can provide its own CJK face. */
+@font-face {
+  font-family: "Noctyl Song";
+  src: url("fonts/noctyl-song.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+00B7, U+2013-2015, U+2018-2019, U+201C-201D, U+2025-2027,
+    U+3000-3003, U+3005, U+3007-3011, U+3014-301F, U+3030, U+4E00-9FFF,
+    U+FE4F, U+FF01-FF03, U+FF05-FF0A, U+FF0C-FF0F, U+FF1A-FF1B,
+    U+FF1F-FF20, U+FF3B-FF3D, U+FF3F, U+FF5B, U+FF5D-FF60;
+}
+
+@font-face {
+  font-family: "Signal Geist";
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Signal Plex";
+  src: url("fonts/plex.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+  <title>noctyl</title>
+  <path fill="#d4f428" d="M0 0h36v36H0z"/>
+  <g fill="#171813" transform="translate(4.5 5.959459) scale(.72973)">
+    <path d="M2 3h10v9L21 3h13v27H24V11L12 23v7H2z"/>
+    <path d="M15 24h6v6h-6z"/>
+  </g>
+</svg>
