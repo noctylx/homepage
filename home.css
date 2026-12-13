@@ -26,7 +26,7 @@ a { font: inherit; color: inherit; text-decoration: none; min-height: var(--sign
   display: flex;
   align-items: center;
 }
-.masthead, .section-heading, footer { justify-content: space-between; }
+.masthead, .section-heading { justify-content: space-between; }
 
 /* The art follows the two panels on a single sticky surface. Text and links
    remain in normal document flow even without a graphics context. */
@@ -214,11 +214,8 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
   min-height: 11rem;
 }
 .trace canvas { width: 100%; height: clamp(7rem, 18svh, 14rem); }
-footer { min-height: var(--footer-height); border-top: 1px solid var(--signal-line); }
+footer { justify-content: center; min-height: var(--footer-height); border-top: 1px solid var(--signal-line); }
 footer a { gap: .6rem; }
-footer a:first-child { font: 400 .9375rem/1 var(--signal-mono); }
-footer a:last-child .icon { rotate: -90deg; }
-footer a:last-child:is(:hover, :focus-visible) .icon { translate: 0 -4px; }
 
 @media (max-width: 62rem) {
   .identity p { font-size: 1.85vw; }
@@ -255,13 +252,10 @@ footer a:last-child:is(:hover, :focus-visible) .icon { translate: 0 -4px; }
   .project { grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1.625rem .25rem; }
   .project p { grid-area: 2 / 1 / auto / -1; }
   .project > .icon:first-child { width: 1.5rem; }
-  footer a { gap: .25rem; }
-  footer a:first-child { font-size: .8125rem; }
 }
 @media (max-width: 23rem) {
   :root { --edge: 1rem; }
   .brand { font-size: .8125rem; }
-  footer a:first-child .icon { display: none; }
 }
 @media (max-height: 32rem) and (orientation: landscape) and (min-width: 45.0625rem) {
   .cover { min-height: max(22rem, var(--screen)); }
