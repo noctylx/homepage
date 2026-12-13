@@ -7,9 +7,7 @@
 
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
-a, button { font: inherit; color: inherit; text-decoration: none; }
-button { padding: 0; background: none; border: 0; cursor: pointer; }
-[hidden] { display: none !important; }
+a { font: inherit; color: inherit; text-decoration: none; min-height: var(--signal-target); }
 .symbols, .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .icon {
   width: 1.25rem;
@@ -23,12 +21,11 @@ button { padding: 0; background: none; border: 0; cursor: pointer; }
   transition: translate var(--signal-press) var(--signal-ease);
 }
 .rail { margin-inline: var(--edge); }
-:where(.masthead, nav, .deck, .exhibit, output, .gesture, .contact, .section-heading, footer, .project span, a, button) {
+:where(.masthead, nav, .section-heading, a) {
   display: flex;
   align-items: center;
 }
-a, button { min-height: var(--signal-target); }
-:is(.masthead, .deck, .section-heading, footer) { justify-content: space-between; }
+.masthead, .section-heading { justify-content: space-between; }
 
 /* The art follows the two panels on a single sticky surface. Text and links
    remain in normal document flow even without a graphics context. */
@@ -46,16 +43,17 @@ a, button { min-height: var(--signal-target); }
 .cover {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   min-height: max(32rem, var(--screen));
+  padding-bottom: 5svh;
 }
-.masthead, .deck {
+.masthead {
   position: relative;
   z-index: 2;
   min-height: clamp(4.875rem, 10.5svh, 7.75rem);
+  border-bottom: 1px solid var(--signal-line);
 }
-.masthead { border-bottom: 1px solid var(--signal-line); }
-.masthead::after, .deck::before {
+.masthead::after {
   content: "";
   position: absolute;
   width: 2.25rem;
@@ -72,7 +70,7 @@ a, button { min-height: var(--signal-target); }
 .brand img { transition: rotate var(--signal-sweep) var(--signal-ease); }
 .brand:hover img { rotate: -10deg; }
 nav { column-gap: clamp(1.125rem, 3.2vw, 4.25rem); }
-nav a, .down, .section-heading a, footer a, .contact a {
+nav a, .github, .trace a {
   position: relative;
   justify-content: center;
   width: fit-content;
@@ -82,7 +80,7 @@ nav a, .down, .section-heading a, footer a, .contact a {
   white-space: nowrap;
   isolation: isolate;
 }
-:is(nav a:not(.code), .section-heading a, footer a, .contact a)::before {
+nav a:not(.github)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -93,11 +91,11 @@ nav a, .down, .section-heading a, footer a, .contact a {
   scale: 0 1;
   transition: scale var(--signal-press) var(--signal-ease);
 }
-:is(nav a, .section-heading a, footer a, .contact a):is(:hover, :focus-visible)::before { scale: 1; }
+nav a:is(:hover, :focus-visible)::before { scale: 1; }
 a:is(:hover, :focus-visible) .icon:has([href="#external"]) { translate: 2px -2px; }
-.code { margin-right: -.65rem; }
-.code .icon { width: 1.375rem; height: 1.375rem; }
-.code:hover .icon { translate: 0 -3px; }
+.github { margin-right: -.65rem; }
+.github .icon { width: 1.375rem; height: 1.375rem; }
+.github:is(:hover, :focus-visible) .icon { translate: 0 -3px; }
 
 .poster { position: relative; display: grid; align-items: center; }
 .identity {
@@ -112,18 +110,8 @@ h1.signal-wordmark {
 }
 .signal-wordmark .signal-x, .signal-wordmark:has(.signal-x)::after { animation-timing-function: step-end; }
 .identity p {
-  display: flex;
-  align-items: center;
-  gap: .78em;
   margin: .8em 0 0 .16em;
   font: 490 clamp(1.125rem, 1.66vw, 2.375rem)/1.5 var(--signal-serif);
-}
-.identity i {
-  position: relative;
-  width: .6em;
-  aspect-ratio: 1;
-  background: var(--signal-ink);
-  clip-path: polygon(0 0, 35% 24%, 50% 27%, 65% 24%, 100% 0, 76% 36%, 73% 50%, 76% 64%, 100% 100%, 65% 76%, 50% 73%, 35% 76%, 0 100%, 24% 64%, 27% 50%, 24% 36%);
 }
 .instrument {
   position: absolute;
@@ -143,32 +131,13 @@ h1.signal-wordmark {
 .signal .instrument:focus-visible { outline-offset: -6px; }
 .instrument.dragging { cursor: grabbing; }
 .plot { display: block; width: 100%; height: 100%; }
-.deck { border-top: 1px solid var(--signal-line); }
-.deck::before { top: -2px; left: auto; right: 0; }
-.deck .down, .exhibit {
-  background: var(--signal-paper);
-  box-shadow: 0 0 7px 6px var(--signal-paper);
-}
-.down { gap: .8rem; }
-.down .icon { rotate: 90deg; width: 1.5rem; height: 1.5rem; stroke-width: 1.45; }
-.down:hover .icon { translate: 0 4px; }
-.exhibit { gap: clamp(.625rem, 1.4vw, 1.75rem); }
-.gesture { gap: .55rem; color: var(--signal-muted); font-size: .875rem; }
-.gesture::after { content: ""; height: 1rem; width: 1px; margin-inline: 1.3rem .6rem; background: #aaaba3; }
-.exhibit button { justify-content: center; width: 2.75rem; border: 1px solid var(--signal-rule); border-radius: 50%; }
-.exhibit button:is(:hover, :focus-visible) { background: var(--signal-spot); border-color: var(--signal-spot); }
-.previous .icon { rotate: 180deg; }
-output { gap: 1rem; }
-.shape { font: 610 1.125rem/1.5 var(--signal-serif); }
-.position { font: 400 .8125rem/1.5 var(--signal-mono); color: var(--signal-muted); }
 
 /* Profile */
 #about {
   grid-area: 2 / 1;
   position: relative;
   display: grid;
-  grid-template-rows: 1fr auto;
-  padding-top: clamp(3rem, 6svh, 6rem);
+  padding-block: clamp(2rem, 6svh, 6rem);
   min-height: max(33rem, var(--screen));
   color: var(--signal-paper);
   background: var(--night);
@@ -186,22 +155,24 @@ output { gap: 1rem; }
 h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-spacing: -.045em; }
 .intro h2 { margin: .45em 0 .35em; }
 .intro h2 span { letter-spacing: -.06em; margin-right: .085em; }
-.intro p { font: 420 clamp(1.125rem, 1.48vw, 2rem)/1.95 var(--signal-serif); color: #dbdcd2; }
+.intro p {
+  max-width: 23em;
+  color: #dbdcd2;
+  font: 420 clamp(1.125rem, 1.48vw, 2rem)/1.95 var(--signal-serif);
+  text-wrap: balance;
+}
 .intro p span { white-space: nowrap; }
 .intro p a { display: inline; color: var(--signal-spot); text-decoration: underline; text-underline-offset: .22em; }
-.contact { gap: 2.25rem; margin-top: 1.625rem; }
-.contact a { gap: .5rem; }
-.contact a::before { height: 1px; top: 87%; }
-.contact a .icon + .icon { margin-left: -.4rem; }
-#about .down { z-index: 2; align-self: start; min-height: clamp(4.875rem, 10.5svh, 7.75rem); }
-#about .down .icon { color: var(--signal-spot); }
+.intro .github { margin: 1.25rem 0 0 -.625rem; }
+.intro .github .icon { width: 1.5rem; height: 1.5rem; }
+.intro .github:is(:hover, :focus-visible) { color: var(--signal-spot); }
 
 /* Work index */
 #projects {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(var(--screen) - 6.25rem);
+  min-height: var(--screen);
   padding-top: clamp(3.5rem, 9svh, 8rem);
 }
 .section-heading { padding-bottom: clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid var(--signal-ink); }
@@ -228,80 +199,66 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
   transition: translate var(--rise);
 }
 .project:is(:hover, :focus-visible)::before { translate: 0; }
-.project > .icon { width: clamp(1.8rem, 2.6vw, 3rem); height: auto; aspect-ratio: 1; stroke-width: 1.35; transition: rotate var(--rise); }
-.project:hover > .icon { rotate: -12deg; }
+.project > .icon:first-child { width: clamp(1.8rem, 2.6vw, 3rem); height: auto; aspect-ratio: 1; stroke-width: 1.35; transition: rotate var(--rise); }
+.project:hover > .icon:first-child { rotate: -12deg; }
 .project h3 { font: 530 clamp(2.25rem, 4.2vw, 6.25rem)/1.1 var(--signal-serif); letter-spacing: -.05em; }
 .project p { color: var(--signal-body); font: 440 clamp(1rem, 1.32vw, 1.7rem)/1.75 var(--signal-serif); text-wrap: pretty; }
-.project span { gap: .4rem; }
-.project span .icon { width: 1.65rem; height: 1.65rem; }
-.trace { display: grid; align-items: center; flex: auto; min-height: 11rem; }
+.project > .icon:last-child { width: 1.75rem; height: 1.75rem; }
+.trace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3vw;
+  flex: auto;
+  min-height: 11rem;
+}
 .trace canvas { width: 100%; height: clamp(7rem, 18svh, 14rem); }
-footer { min-height: 6.25rem; border-top: 1px solid var(--signal-line); }
-footer a { gap: .6rem; }
-footer a:first-child { font: 400 .9375rem/1 var(--signal-mono); }
-footer a:last-child .icon { rotate: -90deg; }
-footer a:last-child:hover .icon { translate: 0 -4px; }
+.trace a { margin-right: -.625rem; }
+.trace a .icon { rotate: -90deg; width: 1.5rem; height: 1.5rem; }
+.trace a:is(:hover, :focus-visible) .icon { translate: 0 -4px; }
 
 @media (max-width: 62rem) {
   .identity p { font-size: 1.85vw; }
   .project { grid-template-columns: 2.25rem 19% 1fr auto; }
-  .intro p br { display: none; }
-  .intro p { text-wrap: pretty; }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 45rem) {
   .cover { min-height: max(34rem, var(--screen)); }
-  .masthead, .deck { min-height: clamp(4.25rem, 9svh, 5.5rem); }
+  .masthead { min-height: clamp(4.25rem, 9svh, 5.5rem); }
   .poster { grid-template-rows: auto 1fr; }
   .identity { margin: clamp(.5rem, 3svh, 3rem) var(--edge) 0; }
   h1.signal-wordmark { --signal-display: min(28vw, 17svh); }
-  .identity p { margin-top: .55em; font-size: clamp(1rem, 4.15vw, 1.4375rem); gap: .65em; }
+  .identity p { margin-top: .55em; font-size: clamp(1rem, 4.15vw, 1.4375rem); }
   .instrument { position: relative; width: 100%; grid-area: 2 / 1; }
   .bio { grid-template-columns: 100%; grid-template-rows: 1fr auto; }
   .portrait-field { min-height: 32svh; background-position: center; background-size: auto 70%; }
-  #about { padding-top: 1.25rem; }
+  #about { padding-block: 1.25rem 5svh; }
   .intro { padding: .5rem 0 1.5rem; }
   .intro h2 { font-size: clamp(2rem, 8vw, 3.5rem); }
-  .intro p { font-size: clamp(1rem, 3.85vw, 1.375rem); max-width: 28em; }
+  .intro p { font-size: clamp(1rem, 3.85vw, 1.375rem); }
   .portrait { width: clamp(3.625rem, 14vw, 5rem); }
-  .contact { margin-top: .875rem; }
-  #about .down { min-height: 4.375rem; }
+  .intro .github { margin-top: .875rem; }
 }
 @media (max-width: 45rem) {
   .signal-mark { width: 1.875rem; height: 1.875rem; }
   .brand { gap: .5rem; font-size: .9375rem; }
   nav { column-gap: clamp(.125rem, 3.5vw - .625rem, 1.125rem); }
   nav a { gap: .06rem; }
-  .code { margin-right: -.5rem; }
-  .code .icon { width: 1.1875rem; height: 1.1875rem; }
-  .gesture { position: absolute; right: 0; bottom: calc(100% + .6rem); font-size: .75rem; gap: .35rem; background: var(--signal-paper); }
-  .gesture .icon { width: 1rem; height: 1rem; }
-  .gesture::after { display: none; }
-  .down { gap: .35rem; }
-  .exhibit { gap: .6rem; }
-  output { gap: .6rem; }
-  .position { font-size: .75rem; }
-  .shape { font-size: 1rem; }
-  #projects { min-height: calc(var(--screen) - 5rem); padding-top: 3.5rem; }
+  .github { margin-right: -.5rem; }
+  nav .github .icon { width: 1.1875rem; height: 1.1875rem; }
+  #projects { padding-top: 3.5rem; }
   .trace { min-height: 9rem; }
   .trace canvas { height: clamp(6rem, 15svh, 9rem); }
   .project { grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1.625rem .25rem; }
   .project p { grid-area: 2 / 1 / auto / -1; }
-  .project > .icon { width: 1.5rem; }
-  .project span { gap: .125rem; }
-  footer { min-height: 5rem; }
-  footer a { gap: .25rem; }
-  footer a:first-child { font-size: .8125rem; }
+  .project > .icon:first-child { width: 1.5rem; }
 }
 @media (max-width: 23rem) {
   :root { --edge: 1rem; }
-  .exhibit { gap: .35rem; }
   .brand { font-size: .8125rem; }
-  .position { font-size: .6875rem; }
-  footer a:first-child .icon { display: none; }
 }
 @media (max-height: 32rem) and (orientation: landscape) and (min-width: 45.0625rem) {
   .cover { min-height: max(22rem, var(--screen)); }
-  .masthead, .deck { min-height: 3.75rem; }
+  .masthead { min-height: 3.75rem; }
   .identity { margin-top: -1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -11,15 +11,13 @@ function sizeCanvas(canvas, bounds, ratio) {
   const instrument = document.querySelector('.instrument');
   const plot = document.querySelector('.plot');
   const field = document.querySelector('.portrait-field');
-  const exhibit = document.querySelector('.exhibit');
-  const hint = exhibit.querySelector('.gesture span');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = plot.getContext('2d');
   const style = getComputedStyle(cover);
   const ink = style.getPropertyValue('--signal-ink').trim();
   const spot = style.getPropertyValue('--signal-spot').trim();
-  const forms = ['回环', '交结', '潮汐'];
-  const duration = 850;
+  const idleDelay = 8000;
+  const halfTransition = 425;
   const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
   const state = {
     time: 0, form: 0, change: 0, progress: 0,
@@ -33,7 +31,9 @@ function sizeCanvas(canvas, bounds, ratio) {
   let request = 0;
   let last = 0;
   let visible = true;
-  let transition = null;
+  let hovering = false;
+  let nextChange = 0;
+  let dissolve = 0;
   let activeUntil = 0;
   let draw;
   let needsLayout = true;
@@ -122,16 +122,28 @@ function sizeCanvas(canvas, bounds, ratio) {
     ctx.restore();
   }
 
-  function select(step) {
-    const form = (state.form + step + forms.length) % forms.length;
-    const now = performance.now();
-    const from = transition && now - transition.start < duration / 2 ? transition.from : state.form;
-    transition = reduced.matches ? null : { from, start: now };
-    state.form = form;
-    exhibit.querySelector('.shape').textContent = forms[form];
-    exhibit.querySelector('.position').textContent = [form + 1, forms.length]
-      .map(number => String(number).padStart(2, '0')).join(' / ');
-    reset();
+  function updateForm(now, dt, still) {
+    // An interrupted dissolve returns to the current solid. Only swap the
+    // geometry at the shared particle orbit, when the two forms coincide.
+    if (still || hovering || drag || instrument.matches(':focus-visible') || state.progress > .04) {
+      nextChange = 0;
+    } else if (!nextChange) {
+      nextChange = now + idleDelay;
+    }
+
+    if (nextChange && now >= nextChange) {
+      dissolve = Math.min(1, dissolve + dt / halfTransition);
+      if (dissolve === 1) {
+        state.form = (state.form + 1) % 3;
+        nextChange = now + halfTransition + idleDelay;
+        rotation.fill(0);
+        velocity.fill(0);
+        state.angle.fill(0);
+      }
+    } else {
+      dissolve = still ? 0 : Math.max(0, dissolve - dt / halfTransition);
+    }
+    state.change = Math.sin(dissolve * Math.PI / 2) ** 2;
   }
 
   function updateMotion(dt, still) {
@@ -155,7 +167,7 @@ function sizeCanvas(canvas, bounds, ratio) {
     if (!visible || document.hidden || !draw) return;
     const dt = clamp(now - last, 0, 64);
     // Follow the display during interaction. Idle motion only needs 30 fps.
-    if (!needsLayout && now > activeUntil && dt < 1000 / 32 && !transition && !state.intro) {
+    if (!needsLayout && now > activeUntil && dt < 1000 / 32 && !dissolve && !state.intro) {
       schedule();
       return;
     }
@@ -165,11 +177,9 @@ function sizeCanvas(canvas, bounds, ratio) {
     state.time = still ? 0 : state.time + dt / 1000;
     state.intro = still ? 0 : Math.max(0, 1 - now / 1150) ** 3;
     updateMotion(dt, still);
-    if (transition && (still || now - transition.start >= duration)) transition = null;
-    const phase = transition ? Math.max(0, now - transition.start) / duration : 1;
-    state.change = transition ? Math.sin(phase * Math.PI) ** 2 : 0;
+    updateForm(now, dt, still);
     if (state.progress < .99) printGrid();
-    draw({ ...state, still, form: phase < .5 ? transition.from : state.form });
+    draw({ ...state, still });
     if (!still && state.mark[1] + state.mark[2] * 1.9 >= 0) schedule();
   }
 
@@ -178,10 +188,10 @@ function sizeCanvas(canvas, bounds, ratio) {
   }
   function refresh() {
     needsLayout = true;
+    nextChange = 0;
     schedule();
   }
   function reset() {
-    hint.textContent = '拖动旋转';
     rotation.fill(0);
     velocity.fill(0);
     activeUntil = performance.now() + 600;
@@ -191,9 +201,8 @@ function sizeCanvas(canvas, bounds, ratio) {
     pointer.fill(0);
     cursor[2] = 0;
   }
-  function showControls(ready) {
+  function setInteractive(ready) {
     document.body.classList.toggle('rendered', ready);
-    exhibit.hidden = !ready;
     if (ready) {
       instrument.tabIndex = 0;
       instrument.setAttribute('aria-describedby', 'controls');
@@ -208,21 +217,31 @@ function sizeCanvas(canvas, bounds, ratio) {
     } catch (error) {
       console.warn('信标使用静态插图', error);
     }
-    showControls(!!draw);
+    setInteractive(!!draw);
     refresh();
   }
 
   stage.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     draw = null;
-    showControls(false);
+    setInteractive(false);
     ctx.clearRect(-plot.width, -plot.height, plot.width * 2, plot.height * 2);
   });
   stage.addEventListener('webglcontextrestored', initialize);
-  exhibit.querySelector('.previous').addEventListener('click', () => select(-1));
-  exhibit.querySelector('.next').addEventListener('click', () => select(1));
+  instrument.addEventListener('pointerenter', event => {
+    hovering = event.pointerType !== 'touch';
+    nextChange = 0;
+  });
+  instrument.addEventListener('pointerleave', () => {
+    hovering = false;
+    nextChange = 0;
+    clearPointer();
+  });
+  instrument.addEventListener('focus', refresh);
+  instrument.addEventListener('blur', refresh);
   instrument.addEventListener('pointerdown', event => {
     if (!draw || !state.frame[2] || !event.isPrimary || event.button !== 0) return;
+    nextChange = 0;
     instrument.setPointerCapture(event.pointerId);
     instrument.classList.add('dragging');
     velocity.fill(0);
@@ -232,6 +251,7 @@ function sizeCanvas(canvas, bounds, ratio) {
     if (!drag || event.timeStamp - drag.time > 90) velocity.fill(0);
     instrument.classList.remove('dragging');
     drag = null;
+    nextChange = 0;
     clearPointer();
   });
   instrument.addEventListener('pointercancel', () => velocity.fill(0));
@@ -246,7 +266,6 @@ function sizeCanvas(canvas, bounds, ratio) {
     }
     drag = { x: event.clientX, y: event.clientY, time: event.timeStamp };
     activeUntil = performance.now() + 700;
-    if (hint.textContent !== '双击复位') hint.textContent = '双击复位';
     schedule();
   });
   instrument.addEventListener('dblclick', reset);
@@ -255,7 +274,6 @@ function sizeCanvas(canvas, bounds, ratio) {
     if (event.key === 'Enter') return reset();
     if (!keys[event.key]) return;
     event.preventDefault();
-    hint.textContent = '回车复位';
     velocity.fill(0);
     const [x, y] = keys[event.key];
     rotation[0] += x * .18;
@@ -269,7 +287,6 @@ function sizeCanvas(canvas, bounds, ratio) {
     pointer[1] = 2 * (event.clientY - bounds.top) / bounds.height - 1;
     activeUntil = performance.now() + 420;
   });
-  instrument.addEventListener('pointerleave', clearPointer);
   function touchMark(event) {
     if (reduced.matches) return;
     const bounds = stage.getBoundingClientRect();

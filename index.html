@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <title>noctyl · 全栈工程师与 AI Agent 开发工程师</title>
-  <meta name="description" content="我是 noctyl，常用账号 @noctylx。用 TypeScript 写前端、后端和 AI Agent。这里有我的作品、博客和联系方式。">
+  <title>noctyl · 全栈 Agent 开发</title>
+  <meta name="description" content="我是 noctyl（@noctylx），做全栈和 Agent 开发，主要用 TypeScript，也用 C++、Python 和 Go。这里有我的个人项目和博客。">
   <link rel="icon" href="signal/mark.svg">
   <link rel="stylesheet" href="signal/signal.css">
   <link rel="stylesheet" href="home.css">
@@ -21,12 +21,6 @@
       <!-- Lucide v1.91.0, ISC and MIT. See lucide-LICENSE.txt. -->
       <symbol id="external" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
-      <symbol id="hand" viewBox="0 0 24 24">
-        <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
-      </symbol>
-      <symbol id="mail" viewBox="0 0 24 24">
-        <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>
-      </symbol>
       <symbol id="book" viewBox="0 0 24 24">
         <path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>
       </symbol>
@@ -49,28 +43,18 @@
             <a href="#about">关于</a>
             <a href="#projects">项目</a>
             <a href="https://blog.noctylx.top/">博客<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-            <a href="https://github.com/noctylx" class="code" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+            <a href="https://github.com/noctylx" class="github" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
           </nav>
         </header>
 
         <div class="poster">
           <div class="identity">
             <h1 class="signal-wordmark" id="name">noctyl<span class="signal-x" aria-hidden="true">x</span></h1>
-            <p>全栈工程师 <i aria-hidden="true"></i> AI Agent 开发工程师</p>
+            <p>全栈 <span lang="en">Agent</span> 开发</p>
           </div>
           <div class="instrument" role="group" aria-label="信标图形">
             <canvas class="plot" aria-hidden="true"></canvas>
             <span id="controls" class="sr-only">拖动或用方向键旋转，双击或按回车键复位。</span>
-          </div>
-        </div>
-
-        <div class="deck rail">
-          <a class="down" href="#about"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>关于我</a>
-          <div class="exhibit" hidden>
-            <span class="gesture"><svg class="icon" aria-hidden="true"><use href="#hand"/></svg><span>拖动旋转</span></span>
-            <button type="button" class="previous" aria-label="上一个形态"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <output aria-live="polite"><span class="shape">回环</span><span class="position">01 / 03</span></output>
-            <button type="button" class="next" aria-label="下一个形态"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </div>
       </section>
@@ -81,40 +65,43 @@
           <div class="intro">
             <img class="portrait" src="avatar.webp" width="80" height="80" alt="noctyl 的头像">
             <h2 id="hello">你好，我是 <span lang="en">noctyl</span>。</h2>
-            <p>我用 <span lang="en">TypeScript</span> 写前端、后端服务和 <span lang="en">AI Agent</span>。<br>也在<a href="https://blog.noctylx.top/">博客</a>里记录开发中的想法和日常。</p>
-            <div class="contact">
-              <a href="https://github.com/noctylx"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-              <a href="mailto:noctylx@outlook.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>给我写信</a>
-            </div>
+            <p>我做全栈和 <span lang="en">Agent</span> 开发。</p>
+            <p>主要用 <span lang="en">TypeScript</span>，也写 <span lang="en">C++</span>、<span lang="en">Python</span> 和 <span lang="en">Go</span>。</p>
+            <p>开发心得和日常都记在<a href="https://blog.noctylx.top/">博客</a>里。</p>
+            <a class="github" href="https://github.com/noctylx" aria-label="noctyl 的 GitHub 主页">
+              <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+            </a>
           </div>
         </div>
-        <a class="down rail" href="#projects"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>个人项目</a>
       </section>
     </div>
 
     <section class="rail" id="projects" tabindex="-1" aria-labelledby="works">
       <div class="section-heading">
         <h2 id="works">个人项目</h2>
-        <a href="https://github.com/noctylx?tab=repositories">全部仓库<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="github" href="https://github.com/noctylx?tab=repositories" aria-label="在 GitHub 查看全部仓库">
+          <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+        </a>
       </div>
       <a class="project" href="https://github.com/noctylx/blog">
         <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
         <h3 lang="en">Blog</h3>
         <p>用 Astro 和 Markdown 写博客，支持全文搜索和 Atom 订阅。</p>
-        <span>源码<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+        <span class="sr-only">查看源码</span>
+        <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
       </a>
       <a class="project" href="https://github.com/noctylx/ringlet">
         <svg class="icon" aria-hidden="true"><use href="#bell"/></svg>
         <h3 lang="en">Ringlet</h3>
         <p>自托管的通知服务，按规则把 Agent 和脚本的消息发到手机或群聊。</p>
-        <span>源码<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+        <span class="sr-only">查看源码</span>
+        <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
       </a>
-      <div class="trace" aria-hidden="true"><canvas></canvas></div>
+      <div class="trace">
+        <canvas aria-hidden="true"></canvas>
+        <a href="#top" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </section>
   </main>
-  <footer class="rail">
-    <a href="mailto:noctylx@outlook.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>noctylx@outlook.com</a>
-    <a href="#top">回到顶部<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </footer>
 </body>
 </html>

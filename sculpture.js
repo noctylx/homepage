@@ -177,18 +177,18 @@ const createSculpture = (canvas) => {
       vec2 offset = (target.xy - cursor.xy) / mark.z;
       float force = cursor.z * exp(-dot(offset, offset) * 11.);
       target.xy += mark.z * force * (1.4 * offset + .09 * vec2(sin(speed), cos(speed)));
-      // Bend a sheet of dots through the page boundary. Its left end is on
-      // the dark paper while its right end is still above the controls.
+      // Overlap the two sweeps so particles are already converging on the
+      // mark as the last cross-sections unfurl along the page boundary.
       float along = mod(id, 224.) / 223.;
       float across = floor(id / 224.) * .009 - .5;
-      float twist = along * 8. - 1.7 + time * .44 + 3. * across;
+      float twist = along * 8. - 1.7 + time * .44 + 3. * across + (travel - .5) * 5.;
       float wave = sin(twist) * .085 + across * .17;
       vec2 ribbon;
       ribbon.x = (.5 + (along - .5) * 1.1) * viewport.x;
       ribbon.y = seam + (wave - (along - .46) * .71) * min(viewport.x * 1.25, viewport.y);
       ribbon += vec2(sin(a), cos(phase)) * (1. + 72. * drift);
-      vec3 pixel = mix(from, vec3(ribbon, 0.), smoothstep(.17, .46, travel));
-      pixel = mix(pixel, target, smoothstep(.56, .93, travel));
+      vec3 pixel = mix(from, vec3(ribbon, 0.), smoothstep(.12, .57, travel));
+      pixel = mix(pixel, target, smoothstep(.41, .91, travel));
       gl_Position = clipSpace(pixel);
       float light = smoothstep(seam - 20., seam + 10., pixel.y);
       float signal = smoothstep(.66, .9, .5 * ripple + .48) * (.65 + .35 * sin(p.y * 4. + time));
