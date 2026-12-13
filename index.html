@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="/signal/fonts/stix.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f8f8f4">
   <title>noctyl · 全栈开发 · Agent 开发</title>
   <meta name="description" content="我是 noctyl（@noctylx），做全栈和 Agent 开发，主要用 TypeScript，也用 C++、Python 和 Go。这里有我的个人项目和博客。">
-  <link rel="icon" href="signal/mark.svg">
-  <link rel="stylesheet" href="signal/signal.css">
-  <link rel="stylesheet" href="home.css">
-  <script defer src="sculpture.js"></script>
-  <script defer src="home.js"></script>
+  <link rel="canonical" href="https://www.noctylx.top/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://www.noctylx.top/">
+  <meta property="og:title" content="noctyl · 全栈开发 · Agent 开发">
+  <meta property="og:description" content="我是 noctyl（@noctylx），做全栈和 Agent 开发，主要用 TypeScript，也用 C++、Python 和 Go。这里有我的个人项目和博客。">
+  <meta property="og:image" content="https://www.noctylx.top/signal/wire.png">
+  <meta property="og:image:width" content="1380">
+  <meta property="og:image:height" content="792">
+  <meta property="og:image:alt" content="信标的黑色环形线框与荧光黄横条">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/signal/mark.svg">
+  <link rel="stylesheet" href="/signal/signal.css">
+  <link rel="stylesheet" href="/src/home.css">
+  <script type="module" src="/src/main.ts"></script>
 </head>
 <body class="signal" id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +49,7 @@
       <section class="cover" aria-labelledby="name">
         <header class="masthead rail">
           <a class="brand" href="#top" aria-label="noctyl 首页">
-            <img class="signal-mark" src="signal/mark.svg" width="36" height="36" alt="">
+            <img class="signal-mark" src="/signal/mark.svg" width="36" height="36" alt="">
             @noctylx
           </a>
           <nav aria-label="主导航">
@@ -56,7 +67,7 @@
           </div>
           <div class="instrument" role="group" aria-label="信标图形">
             <canvas class="plot" aria-hidden="true"></canvas>
-            <span id="controls" class="sr-only">拖动或用方向键旋转，双击或按回车键复位。</span>
+            <span id="controls" class="sr-only" hidden>拖动或用方向键旋转，双击或按回车键复位。</span>
           </div>
         </div>
       </section>
@@ -65,7 +76,7 @@
         <div class="bio rail">
           <div class="portrait-field" aria-hidden="true"></div>
           <div class="intro">
-            <img class="portrait" src="avatar.webp" width="80" height="80" alt="noctyl 的头像">
+            <img class="portrait" src="/avatar.webp" width="80" height="80" alt="noctyl 的头像">
             <h2 id="hello">你好，我是 <span lang="en">noctyl</span>。</h2>
             <p>我做全栈和 <span lang="en">Agent</span> 开发。</p>
             <p>主要用 <span lang="en">TypeScript</span>，也写 <span lang="en">C++</span>、<span lang="en">Python</span> 和 <span lang="en">Go</span>。</p>
