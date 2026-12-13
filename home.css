@@ -2,6 +2,7 @@
   --edge: clamp(1.25rem, 5vw, 8rem);
   --screen: 100vh;
   --screen: 100svh;
+  --footer-height: 6.25rem;
   --night: #151611;
 }
 
@@ -21,11 +22,11 @@ a { font: inherit; color: inherit; text-decoration: none; min-height: var(--sign
   transition: translate var(--signal-press) var(--signal-ease);
 }
 .rail { margin-inline: var(--edge); }
-:where(.masthead, nav, .section-heading, a) {
+:where(.masthead, nav, .section-heading, footer, a) {
   display: flex;
   align-items: center;
 }
-.masthead, .section-heading { justify-content: space-between; }
+.masthead, .section-heading, footer { justify-content: space-between; }
 
 /* The art follows the two panels on a single sticky surface. Text and links
    remain in normal document flow even without a graphics context. */
@@ -70,7 +71,7 @@ a { font: inherit; color: inherit; text-decoration: none; min-height: var(--sign
 .brand img { transition: rotate var(--signal-sweep) var(--signal-ease); }
 .brand:hover img { rotate: -10deg; }
 nav { column-gap: clamp(1.125rem, 3.2vw, 4.25rem); }
-nav a, .github, .trace a {
+nav a, .github, footer a {
   position: relative;
   justify-content: center;
   width: fit-content;
@@ -80,7 +81,7 @@ nav a, .github, .trace a {
   white-space: nowrap;
   isolation: isolate;
 }
-nav a:not(.github)::before {
+nav a:not(.github)::before, footer a::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -91,7 +92,7 @@ nav a:not(.github)::before {
   scale: 0 1;
   transition: scale var(--signal-press) var(--signal-ease);
 }
-nav a:is(:hover, :focus-visible)::before { scale: 1; }
+:is(nav, footer) a:is(:hover, :focus-visible)::before { scale: 1; }
 a:is(:hover, :focus-visible) .icon:has([href="#external"]) { translate: 2px -2px; }
 .github { margin-right: -.65rem; }
 .github .icon { width: 1.375rem; height: 1.375rem; }
@@ -113,6 +114,7 @@ h1.signal-wordmark {
   margin: .8em 0 0 .16em;
   font: 490 clamp(1.125rem, 1.66vw, 2.375rem)/1.5 var(--signal-serif);
 }
+.identity .separator { margin-inline: .25em; }
 .instrument {
   position: absolute;
   right: 0;
@@ -172,7 +174,7 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: var(--screen);
+  min-height: calc(var(--screen) - var(--footer-height));
   padding-top: clamp(3.5rem, 9svh, 8rem);
 }
 .section-heading { padding-bottom: clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid var(--signal-ink); }
@@ -206,16 +208,17 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
 .project > .icon:last-child { width: 1.75rem; height: 1.75rem; }
 .trace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 3vw;
   flex: auto;
   min-height: 11rem;
 }
 .trace canvas { width: 100%; height: clamp(7rem, 18svh, 14rem); }
-.trace a { margin-right: -.625rem; }
-.trace a .icon { rotate: -90deg; width: 1.5rem; height: 1.5rem; }
-.trace a:is(:hover, :focus-visible) .icon { translate: 0 -4px; }
+footer { min-height: var(--footer-height); border-top: 1px solid var(--signal-line); }
+footer a { gap: .6rem; }
+footer a:first-child { font: 400 .9375rem/1 var(--signal-mono); }
+footer a:last-child .icon { rotate: -90deg; }
+footer a:last-child:is(:hover, :focus-visible) .icon { translate: 0 -4px; }
 
 @media (max-width: 62rem) {
   .identity p { font-size: 1.85vw; }
@@ -239,6 +242,7 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
   .intro .github { margin-top: .875rem; }
 }
 @media (max-width: 45rem) {
+  :root { --footer-height: 5rem; }
   .signal-mark { width: 1.875rem; height: 1.875rem; }
   .brand { gap: .5rem; font-size: .9375rem; }
   nav { column-gap: clamp(.125rem, 3.5vw - .625rem, 1.125rem); }
@@ -251,10 +255,13 @@ h2 { font: 560 clamp(2.25rem, 4.35vw, 6.5rem)/1.3 var(--signal-serif); letter-sp
   .project { grid-template-columns: auto 1fr auto; gap: .75rem; padding: 1.625rem .25rem; }
   .project p { grid-area: 2 / 1 / auto / -1; }
   .project > .icon:first-child { width: 1.5rem; }
+  footer a { gap: .25rem; }
+  footer a:first-child { font-size: .8125rem; }
 }
 @media (max-width: 23rem) {
   :root { --edge: 1rem; }
   .brand { font-size: .8125rem; }
+  footer a:first-child .icon { display: none; }
 }
 @media (max-height: 32rem) and (orientation: landscape) and (min-width: 45.0625rem) {
   .cover { min-height: max(22rem, var(--screen)); }
